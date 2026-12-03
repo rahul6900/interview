@@ -521,6 +521,106 @@
 
 
 
+// change the key of the Object
+
+// let updated = [];
+
+// for (let i = 0; i < data.length; i++) {
+//   updated.push({
+//     id: data[i].id,
+//     label: data[i].name // 'name' ki value ko 'label' key me daal diya
+//   });
+// }
+
+// console.log(updated);
+// // Output: [{ id: 1, label: "React" }, { id: 2, label: "Node" }]
+
+
+
+
+// do array of object ko  se matching se join kerna
+
+// const users = [
+//   { id: 1, name: "Aman" },
+//   { id: 2, name: "Rohan" }
+// ];
+
+// const orders = [
+//   { orderId: 101, userId: 1, total: 500 },
+//   { orderId: 102, userId: 2, total: 900 }
+// ];
+
+// // 1. Bahar wale variable ka naam 'result' rakho (taaki TDZ error na aaye)
+// // 2. 'orders' par .map() chalao
+// const result = orders.map((order) => {
+//   // 3. 'users' me dhundo jiski 'id' === 'order.userId' ho
+//   const matchedUser = users.find((u) => u.id === order.userId);
+
+//   return {
+//     ...order,
+//     userName: matchedUser ? matchedUser.name : "Unknown"
+//   };
+// });
+
+// console.log(result);
+
+
+
+// first uniq word of string
+
+// const str = "swiss";
+
+// for (let i = 0; i < str.length; i++) {
+//   if (str.indexOf(str[i]) === str.lastIndexOf(str[i])) {
+//     console.log(str[i]); // "w"
+//     break;
+//   }
+// }
+
+
+
+
+// push the zero in last in the array 
+
+
+
+// const arr =[0, 1, 0, 3, 12] ;
+
+// let result = [];
+// let zeroCount = 0;
+
+// for (let i = 0; i < arr.length; i++) {
+//   if (arr[i] !== 0) {
+//     result.push(arr[i]);
+//   } else {
+//     zeroCount++;
+//   }
+// }
+
+// // Jitne zero mile the, unhe end me daal do
+// for (let i = 0; i < zeroCount; i++) {
+//   result.push(0);
+// }
+
+// console.log(result); //
+
+
+// reverse an array 
+
+// let a = "hello world";
+
+// let b = a
+//   .split(" ")                              // ["hello", "world"]
+//   .map((word) => word.split("").reverse().join("")) // ["olleh", "dlrow"]
+//   .join(" ");                              // "olleh dlrow"
+
+// console.log(b);
+
+
+
+//   let a = "hello world"
+// let b =  a.split(" ").reverse().join(" ")
+// console.log(b)
 
 
 
