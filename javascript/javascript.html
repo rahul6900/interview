@@ -139,6 +139,12 @@
 // console.log(max);
 
 
+// second higest
+
+//    let a = [4, 2, 3, 6, 5];
+
+//       a.sort((a,b)=>b-a)
+// console.log(a[1])
 
 
 
@@ -390,6 +396,128 @@
 // console.log(removeAndCountVowels("javascript"));
 // // Output: { resultString: 'jvscrpt', vowelCount: 3 }
 
+
+
+
+// group by the department
+
+//        const employees = [
+//   { name: "John", department: "IT" },
+//   { name: "Sam", department: "HR" },
+//   { name: "David", department: "IT" }
+// ];
+
+// let grouped = {};
+
+// for (let i = 0; i < employees.length; i++) {
+//   let dept = employees[i].department;
+
+//   // Agar yeh department pehle se object mein nahi hai, toh ek khali array bana do
+//   if (!grouped[dept]) {
+//     grouped[dept] = [];
+//   }
+
+//   // Us department ke array mein employee ko push kar do
+//   grouped[dept].push(employees[i]);
+// }
+
+// console.log(grouped);
+
+
+
+//second hight salary in the array if object
+
+
+// const staff = [
+//             { name: "A", salary: 30000 },
+//             { name: "B", salary: 80000 },
+//             { name: "C", salary: 50000 }
+//         ];
+
+//         let sortedstatff = [...staff].sort((a, b) => b.salary - a.salary)
+//         console.log(sortedstatff[0].salary)
+
+
+
+// flat an array 
+
+//   const arr = [1, [2, [3, 4]], 5];
+
+//         const result = arr.flat(Infinity);
+//         console.log(result);
+
+
+
+// reverse an string 
+
+// let str = "I am Rahul";
+// let result = str
+//   .split(" ")
+//   .map((word) => word.split("").reverse().join(""))
+//   .join(" ");
+
+// console.log(result); // "I ma luhaR"
+
+// update the key of the object
+
+// let updated = [];
+
+// for (let i = 0; i < data.length; i++) {
+//   updated.push({
+//     id: data[i].id,
+//     label: data[i].name // 'name' ki value ko 'label' key me daal diya
+//   });
+// }
+
+// console.log(updated);
+
+
+
+
+// her department ki salary nikalni hai bhai
+
+// const employees = [
+//   { name: "John", dept: "IT", salary: 50000 },
+//   { name: "Sam", dept: "HR", salary: 40000 },
+//   { name: "David", dept: "IT", salary: 60000 }
+// ];
+
+// let totalSalaryByDept = {};
+
+// for (let i = 0; i < employees.length; i++) {
+//   let dept = employees[i].dept;
+//   let salary = employees[i].salary;
+
+//   // Agar department pehli baar aa raha hai, toh uski initial salary 0 rakho
+//   if (!totalSalaryByDept[dept]) {
+//     totalSalaryByDept[dept] = 0;
+//   }
+
+//   // Us department mein current employee ki salary jod do
+//   totalSalaryByDept[dept] += salary;
+// }
+
+// console.log(totalSalaryByDept);
+
+
+// cont or freqvency nikalna oky 
+
+// const fruits = ["apple", "banana", "apple", "orange", "banana", "apple"];
+
+// let count = {};
+
+// for (let i = 0; i < fruits.length; i++) {
+//   let item = fruits[i];
+
+//   if (!count[item]) {
+//     count[item] = 0;
+//   }
+
+//   count[item] += 1; // Ya count[item]++
+// }
+
+// console.log(count);
+// // Output: { apple: 3, banana: 2, orange: 1 }
 
 
 

@@ -12,6 +12,8 @@
 5. [Array Methods: `map` vs `forEach` vs `filter` vs `reduce`](#5-array-methods-mastery)
 6. [Promises & `async/await` (Error Handling & Promise.all)](#6-promises--asyncawait)
 7. [Equality: `==` vs `===` & Pass by Value vs Reference](#7-equality--memory-reference)
+8. [Top JavaScript Coding Interview Snippets](#8-top-javascript-coding-interview-snippets-)
+9. [Array of Objects & Data Transformation Mastery (GroupBy, Frequency, Unique by Key)](#9-array-of-objects--data-transformation-mastery-)
 
 ---
 
@@ -233,6 +235,171 @@ const evens = numbers.filter(n => n % 2 === 0); // [2, 4, 6]
 // 3. Double each number using map:
 const doubled = numbers.map(n => n * 2); // [2, 4, 6, 8, 10, 12]
 ```
+
+---
+
+## 9. Array of Objects & Data Transformation Mastery ⭐⭐⭐
+> **Concept Name:** Data Transformation / Grouping / HashMap Pattern (Successive Tech, ZecData, aur saari MERN companies ke coding rounds ka #1 favorite topic).
+
+---
+
+### Pattern 1: Group Array of Objects by Property (`groupBy` without `Object.groupBy`) ⭐⭐⭐
+
+**Question:**
+```javascript
+const employees = [
+  { name: "John", department: "IT" },
+  { name: "Sam", department: "HR" },
+  { name: "David", department: "IT" }
+];
+```
+Isko department ke hisab se group karo: `{ IT: [...], HR: [...] }`.
+
+*(Note: `Object.groupBy()` naya ES2024 method hai, interviewers expect karte hain ki aap ise `reduce()` ya `for...of` loop se khud likho!)*
+
+#### Method A: `for...of` Loop (Sabse Aasan — Dry Run ke liye best)
+```javascript
+function groupByDepartment(arr) {
+  const result = {};
+
+  for (let emp of arr) {
+    const key = emp.department; // "IT" ya "HR"
+
+    // Agar result me yeh key pehle se nahi hai, to khali array banao:
+    if (!result[key]) {
+      result[key] = [];
+    }
+
+    // Us key ke array me current employee push kar do:
+    result[key].push(emp);
+  }
+
+  return result;
+}
+
+console.log(groupByDepartment(employees));
+```
+
+#### Method B: `.reduce()` (Interviewer's Favorite 1-Liner Style)
+```javascript
+const grouped = employees.reduce((acc, emp) => {
+  const key = emp.department;
+  if (!acc[key]) {
+    acc[key] = [];
+  }
+  acc[key].push(emp);
+  return acc; // 👈 return acc bhulna mat!
+}, {}); // 👈 Initial value khali object {} hai
+```
+
+---
+
+### Pattern 2: Count Frequency / Total per Group (e.g., Department me kitne log hain)
+```javascript
+const deptCount = employees.reduce((acc, emp) => {
+  const key = emp.department;
+  acc[key] = (acc[key] || 0) + 1;
+  return acc;
+}, {});
+
+// Output: { IT: 2, HR: 1 }
+```
+
+---
+
+### Pattern 3: Remove Duplicate Objects by a Key (`id` or `email`) ⭐⭐
+**Question:** Duplicate `id` wale objects hatao (`Set` direct objects par kaam nahi karta!).
+```javascript
+const users = [
+  { id: 1, name: "Aman" },
+  { id: 2, name: "Rohan" },
+  { id: 1, name: "Aman" }
+];
+
+const seen = new Set();
+const uniqueUsers = users.filter((user) => {
+  if (seen.has(user.id)) {
+    return false; // Duplicate hai, skip karo
+  }
+  seen.add(user.id);
+  return true;
+});
+// Output: [ { id: 1, name: "Aman" }, { id: 2, name: "Rohan" } ]
+```
+
+---
+
+### Pattern 4: Array of Objects me Key Rename / Transform Karna
+```javascript
+const input = [
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" }
+];
+
+// 'name' ko 'label' me badalna:
+const transformed = input.map(({ name, ...rest }) => ({
+  ...rest,
+  label: name
+}));
+// Output: [ { id: 1, label: "Alice" }, { id: 2, label: "Bob" } ]
+```
+
+---
+
+### Pattern 5: Filter + Map + Reduce Combo (Real-world Business Logic)
+**Question:** IT department ke employees ki total salary nikalo:
+```javascript
+const staff = [
+  { name: "John", dept: "IT", salary: 50000 },
+  { name: "Sam", dept: "HR", salary: 40000 },
+  { name: "David", dept: "IT", salary: 60000 }
+];
+
+const totalITSalary = staff
+  .filter(emp => emp.dept === "IT")
+  .reduce((sum, emp) => sum + emp.salary, 0);
+
+// Output: 110000
+```
+
+---
+
+### Pattern 6: Nested Array Flatten (Bina `.flat()` ke)
+```javascript
+function flattenArray(arr) {
+  let result = [];
+  for (let item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...flattenArray(item));
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+}
+// flattenArray([1, [2, [3, 4]], 5]) => [1, 2, 3, 4, 5]
+```
+
+---
+
+### Pattern 7: Two Arrays of Objects ko Merge / Join Karna (Like SQL Join)
+```javascript
+const usersList = [
+  { id: 1, name: "Aman" },
+  { id: 2, name: "Rohan" }
+];
+const ordersList = [
+  { orderId: 101, userId: 1, amount: 500 },
+  { orderId: 102, userId: 2, amount: 900 }
+];
+
+const merged = ordersList.map(order => {
+  const user = usersList.find(u => u.id === order.userId);
+  return { ...order, userName: user ? user.name : "Unknown" };
+});
+// Output: [ { orderId: 101, userId: 1, amount: 500, userName: "Aman" }, ... ]
+```
+
 
 
 

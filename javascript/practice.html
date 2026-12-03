@@ -25,29 +25,27 @@
         saepe quasi ut neque doloribus eligendi aspernatur. Ad id, necessitatibus doloremque corporis aspernatur numquam
         eos repudiandae maxime adipisci molestias!</p>
     <script>
+       const employees = [
+  { name: "John", department: "IT" },
+  { name: "Sam", department: "HR" },
+  { name: "David", department: "IT" }
+];
 
+let grouped = {};
+       
+for (let i = 0; i < employees.length; i++) {
+  let dept = employees[i].department;
 
+  // Agar yeh department pehle se object mein nahi hai, toh ek khali array bana do
+  if (!grouped[dept]) {
+    grouped[dept] = [];
+  }
 
-        function removeRevolve(str) {
-            result = "";
-            vovels = "aeiouAEIOU"
-            count = 0
+  // Us department ke array mein employee ko push kar do
+  grouped[dept].push(employees[i]);
+}
 
-            for (let i = 0; i < str.length; i++) {
-
-                if (!vovels.includes(str[i])) {
-
-                    result += str[i];
-                }else{
-                                        count++
-
-                }
-
-                        }
-return {result:result,count:count}
-        }
-
-        console.log(removeRevolve("hello world"))
+console.log(grouped);
 
     </script>
 
